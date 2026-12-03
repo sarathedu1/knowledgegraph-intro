@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What makes Knowledge Graph + LLM the New Decision Fuel — Interactive Flow Explorer</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>What makes Knowledge Graph + LLM the New Decision Fuel — Interactive Flow Explorer</title><style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#122f46;background:#f2f6f8}
 *{box-sizing:border-box}body{margin:0}main{max-width:1510px;margin:0 auto;background:white;padding:40px clamp(20px,4vw,66px) 90px;box-shadow:0 0 36px #20374918}
 h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing:-.028em}h2{font-size:27px;color:#0b6370;margin-top:40px;border-bottom:1px solid #dbe6ea;padding-bottom:8px}p,li{line-height:1.63}article>p{font-size:16px}img{max-width:100%;border-radius:11px}a{color:#00867b}strong,b{font-weight:750}
@@ -111,10 +111,141 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
 .kg-agent-note{font-size:13px;color:#3d5569;margin-top:12px}
 @media(max-width:780px){.kg-agent-map{grid-template-columns:1fr 1fr}.kg-agent-node{min-height:unset}}
 @media(max-width:490px){.kg-agent-map{grid-template-columns:1fr}.kg-agent-pattern{padding:14px}}
-</style></head><body><main><article><h1>What makes Knowledge Graph + LLM the New Decision Fuel</h1>
+
+.article-cover{margin:0 auto 24px;width:100%;}
+.article-cover img{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 8px 26px rgba(22,58,88,.13);}
+article>.article-cover+h1{font-size:clamp(25px,2.5vw,36px);margin-top:22px}
+@media print {.article-cover{break-inside:avoid;box-shadow:none}.article-cover img{box-shadow:none}}
+
+/* === Responsive publication layer: 320px phones through desktop and print === */
+:root { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html { width:100%; }
+body { width:100%; max-width:100%; overflow-x:clip; }
+main { width:100%; max-width:1510px; }
+article, article > *, .case, .synced-container, .graph-column, .table-column,
+.ekg-section, .ekg-architecture, .kg-agent-pattern { min-width:0; max-width:100%; }
+article img { display:block; max-width:100%; width:auto; height:auto; object-fit:contain; }
+.article-cover img { width:100%; height:auto; aspect-ratio:1672/941; }
+article p, article li, .status-title, .status-explainer, .step-table .move, .step-table .meaning,
+.input-summary, .input-fields { overflow-wrap:anywhere; }
+h1,h2,h3,h4 { overflow-wrap:break-word; }
+h2 { font-size:clamp(21px,2.7vw,27px); line-height:1.27; }
+.case-heading h3 { font-size:clamp(20px,2.5vw,26px); line-height:1.24; }
+.graph-column { overflow:hidden; }
+.graph-viewport { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden;
+  touch-action:pan-x pan-y; overscroll-behavior-x:contain; scrollbar-width:thin;
+  scrollbar-color:#8ab6c4 #eef5f7; scroll-behavior:smooth; }
+.graph-viewport .flow-svg { min-width:0 !important; max-width:none !important; width:100%; height:auto;
+  aspect-ratio:1880/750; }
+.graph-view-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:10px 0 10px;
+  padding:7px 9px; background:#f0f7f9; border:1px solid #d5e8eb; border-radius:11px; }
+.graph-view-label { color:#31576a; font-size:12px; font-weight:800; margin-right:auto; }
+.graph-view-toolbar button { border:1px solid #b0cbd3; border-radius:8px; min-height:40px;
+  background:white; color:#123d51; font-size:12px; font-weight:750; padding:8px 11px;
+  white-space:nowrap; cursor:pointer; }
+.graph-view-toolbar button[aria-pressed="true"] { background:#086f6b; color:white; border-color:#086f6b; }
+.graph-view-toolbar button:focus-visible, .image-zoom:focus-visible { outline:3px solid #e6a43f; outline-offset:2px; }
+.graph-scroll-hint { font-size:12px; color:#4a6977; margin:7px 0 3px; line-height:1.4; }
+.graph-scroll-hint strong { color:#086c69; }
+.graph-viewport:focus-visible { outline:3px solid #e6a43f; outline-offset:-3px; }
+.step-table { width:100%; table-layout:fixed; }
+.step-table td,.step-table th { overflow-wrap:anywhere; }
+.step-table td:last-child { min-width:0; }
+.player-controls select { min-height:40px; }
+.ekg-chain-wrap { max-width:100%; }
+.ekg-mini-table { max-width:100%; }
+.image-zoom { cursor:zoom-in; }
+.image-zoom:hover { outline:2px solid #9dd8dd; outline-offset:3px; }
+.article-lightbox { position:fixed; inset:0; max-height:94dvh; max-width:96vw;
+  width:min(96vw,1500px); margin:auto; padding:9px 9px 16px; border:1px solid #b6d0d8;
+  border-radius:12px; background:#fff; box-shadow:0 12px 45px #0d293c77; overflow:auto; }
+.article-lightbox::backdrop { background:#071d30df; }
+.article-lightbox .lightbox-top { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between;
+  align-items:center; gap:12px; background:#fff; padding:6px 5px 11px; border-bottom:1px solid #dbe8ed; }
+.article-lightbox .lightbox-top span { font-size:13px; color:#244e62; font-weight:750; }
+.article-lightbox .lightbox-close { min-height:40px; min-width:68px; border-radius:9px;
+  border:1px solid #b0c5cb; background:#eaf4f7; font-weight:800; cursor:pointer; }
+.article-lightbox img { display:block; margin:10px auto; width:auto; height:auto; max-width:none;
+  min-width:min(760px,100%); max-height:none; }
+@media (max-width: 1000px) {
+  main { padding:28px clamp(14px,3.2vw,31px) 64px; }
+  .case { padding:19px; }
+  .ekg-chain-wrap { overflow:visible; padding:16px 14px 8px; }
+  .ekg-chain { display:flex; flex-direction:column; min-width:0; gap:7px; align-items:stretch; }
+  .ekg-chain-card { flex:none; min-width:0; width:100%; }
+  .ekg-chain-arrow { align-self:center; transform:rotate(90deg); font-size:22px; }
+  .ekg-feedback { padding:10px 12px 15px; }
+}
+@media (max-width: 700px) {
+  main { padding:18px 12px 50px; box-shadow:none; }
+  .case { margin:24px 0 34px; padding:12px; border-radius:13px; }
+  .tabs { display:grid; grid-template-columns:1fr; gap:7px; }
+  .flow-tab { width:100%; min-width:0; min-height:48px; padding:9px 12px; }
+  .flow-tab b, .flow-tab small { display:inline; font-size:13px; }
+  .flow-tab small::before { content:" · "; }
+  .graph-legend { gap:8px 13px; }
+  .graph-legend .legend-hint { display:block; width:100%; margin:0; }
+  .graph-column, .table-column { padding:8px; border-radius:10px; }
+  .graph-view-toolbar { padding:7px; gap:6px; }
+  .graph-view-label { width:100%; }
+  .graph-view-toolbar button { flex:1 1 auto; padding:8px; min-width:48px; font-size:12px; }
+  .graph-scroll-hint { font-size:12px; }
+  .status-callout { min-height:0; padding:14px; }
+  .status-title { font-size:16px; }
+  .status-explainer { font-size:13px; }
+  .table-scroll { overflow:visible; }
+  .step-table th { padding:9px 7px; font-size:12px; }
+  .step-table th:first-child { width:48px; }
+  .step-table td { padding:10px 7px; }
+  .step-table td:first-child { font-size:15px; }
+  .step-table .move { font-size:12.5px; }
+  .step-table .meaning { font-size:12px; line-height:1.42; }
+  .player-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .player-controls button { min-height:44px; padding:9px 4px; font-size:12px; }
+  .player-controls label { grid-column:1 / span 2; display:flex; gap:8px; align-items:center; margin:0; }
+  .player-controls select { min-width:90px; flex:1; }
+  .player-controls .counter { grid-column:3; margin-left:0; text-align:center; align-self:center; }
+  .ekg-layer-key { grid-template-columns:1fr; }
+  .ekg-walkthrough { grid-template-columns:1fr; }
+  .ekg-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ekg-roles { grid-template-columns:1fr; }
+  .kg-agent-map { grid-template-columns:1fr; }
+  .ekg-mini-table thead { display:none; }
+  .ekg-mini-table, .ekg-mini-table tbody, .ekg-mini-table tr, .ekg-mini-table td { display:block; width:100%; }
+  .ekg-mini-table tr { border:1px solid #d3e4e7; margin:0 0 11px; border-radius:9px;
+    overflow:hidden; background:#fbfefe; }
+  .ekg-mini-table td { border:0; padding:8px 12px; }
+  .ekg-mini-table td::before { content:attr(data-label); display:block; color:#086e70; font-size:11px;
+    letter-spacing:.02em; font-weight:800; margin-bottom:3px; }
+  .article-lightbox { width:98vw; max-width:98vw; max-height:94dvh; padding:6px; }
+}
+@media (max-width:380px) {
+  main { padding:13px 9px 46px; }
+  .case { padding:9px; }
+  .graph-column,.table-column { padding:6px; }
+  .graph-view-toolbar button { min-width:42px; }
+  .flow-tab small, .flow-tab b { font-size:12px; }
+  .status-callout { padding:11px; }
+  .pane-heading { font-size:11px; }
+  .ekg-choices { grid-template-columns:1fr 1fr; }
+  .player-controls .counter { font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:0.01ms !important; }
+  .flow-svg animateMotion { display:none; }
+}
+@media print {
+  main { padding:10mm; box-shadow:none; }
+  .graph-view-toolbar,.graph-scroll-hint,.player-controls { display:none !important; }
+  .graph-viewport .flow-svg { width:100% !important; min-width:0 !important; }
+  .graph-viewport { overflow:visible; }
+  .case { break-inside:avoid-page; }
+  .step-table tr { break-inside:avoid; }
+  .article-cover,.article-cover img { break-inside:avoid; }
+}
+</style></head><body><main><article><figure class="article-cover" aria-label="Article cover"><img src="KnowledgeGraphToDecisionFuel.png" width="1672" height="941" alt="What makes Knowledge Graph + LLM the New Decision Fuel: fragmented enterprise systems connecting through a knowledge graph and LLM to business decisions and agentic workflows" /></figure><h1>What makes Knowledge Graph + LLM the New Decision Fuel</h1>
 <p><em>Graphs — Part 1  |  From connected enterprise knowledge to measurable decisions</em></p>
-<p><img src="KnowledgeGraphToDecisionFuel.png"/></p>
-<p><strong>A graph with a million nodes is a technical accomplishment. A graph that changes a critical business decision is a strategic asset. An Enterprise Knowledge Graph makes it easier for all stakeholders to align, identify, and formulate reusable, dependable workflows to drive strategic value.</strong></p>
+<p><strong>A graph with a million nodes is a technical accomplishment. A graph that changes a critical business decision is a strategic asset. Enterprise Knowledge Graph makes it easier for all Stakeholders to align, identify and establish the repeatable and dependable workflows that produce strategic value.</strong></p>
 <p>Enterprises are not short of data. Customer records, contracts, transactions, product usage, infrastructure events, and documents are spread across systems. The challenge is often that a useful answer lives in the relationships between those records.</p>
 <p>This is the opportunity for a Knowledge Graph: to connect business entities and their meaning so that people, analytics, and AI systems can explore the context behind a decision. But connecting data is the means—not the outcome.</p>
 <h2>1. Start with the decision, not the database</h2>
@@ -134,7 +265,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
           <div class="tabs" role="group" aria-label="Alternate triggering events"><button class="flow-tab" data-flow="0" aria-pressed="true" type="button"><b>Flow A</b><small>Renewal approaching</small></button><button class="flow-tab" data-flow="1" aria-pressed="false" type="button"><b>Flow B</b><small>Adoption decline</small></button><button class="flow-tab" data-flow="2" aria-pressed="false" type="button"><b>Flow C</b><small>Severe service incident</small></button></div>
           <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
           <div class="synced-container">
-            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
             <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
           </div>
           <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span class="counter" aria-live="polite"></span></div>
@@ -146,7 +284,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
           <div class="tabs" role="group" aria-label="Alternate triggering events"><button class="flow-tab" data-flow="0" aria-pressed="true" type="button"><b>Flow A</b><small>Corporate onboarding</small></button><button class="flow-tab" data-flow="1" aria-pressed="false" type="button"><b>Flow B</b><small>Ownership filing changed</small></button><button class="flow-tab" data-flow="2" aria-pressed="false" type="button"><b>Flow C</b><small>Trust structure identified</small></button></div>
           <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
           <div class="synced-container">
-            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
             <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
           </div>
           <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span class="counter" aria-live="polite"></span></div>
@@ -158,7 +303,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
           <div class="tabs" role="group" aria-label="Alternate triggering events"><button class="flow-tab" data-flow="0" aria-pressed="true" type="button"><b>Flow A</b><small>Critical host alarm</small></button><button class="flow-tab" data-flow="1" aria-pressed="false" type="button"><b>Flow B</b><small>Customer complaints spike</small></button><button class="flow-tab" data-flow="2" aria-pressed="false" type="button"><b>Flow C</b><small>Change deployed</small></button></div>
           <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
           <div class="synced-container">
-            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
             <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
           </div>
           <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span class="counter" aria-live="polite"></span></div>
@@ -170,7 +322,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
           <div class="tabs" role="group" aria-label="Alternate triggering events"><button class="flow-tab" data-flow="0" aria-pressed="true" type="button"><b>Flow A</b><small>Transaction velocity anomaly</small></button><button class="flow-tab" data-flow="1" aria-pressed="false" type="button"><b>Flow B</b><small>Shared-device anomaly</small></button><button class="flow-tab" data-flow="2" aria-pressed="false" type="button"><b>Flow C</b><small>Receiving-wallet cluster alert</small></button></div>
           <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
           <div class="synced-container">
-            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
             <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
           </div>
           <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span class="counter" aria-live="polite"></span></div>
@@ -182,7 +341,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
           <div class="tabs" role="group" aria-label="Alternate triggering events"><button class="flow-tab" data-flow="0" aria-pressed="true" type="button"><b>Flow A</b><small>Product page viewed</small></button><button class="flow-tab" data-flow="1" aria-pressed="false" type="button"><b>Flow B</b><small>Cart abandoned</small></button><button class="flow-tab" data-flow="2" aria-pressed="false" type="button"><b>Flow C</b><small>Previously viewed item restocked</small></button></div>
           <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
           <div class="synced-container">
-            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
             <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
           </div>
           <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span class="counter" aria-live="polite"></span></div>
@@ -194,7 +360,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
           <div class="tabs" role="group" aria-label="Alternate triggering events"><button class="flow-tab" data-flow="0" aria-pressed="true" type="button"><b>Flow A</b><small>Employee asks a policy question</small></button><button class="flow-tab" data-flow="1" aria-pressed="false" type="button"><b>Flow B</b><small>Product metadata changed</small></button><button class="flow-tab" data-flow="2" aria-pressed="false" type="button"><b>Flow C</b><small>Updated policy document published</small></button></div>
           <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
           <div class="synced-container">
-            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+            <section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg class="flow-svg" viewBox="0 0 1880 750" role="img" aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear."></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
             <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
           </div>
           <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span class="counter" aria-live="polite"></span></div>
@@ -209,7 +382,14 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin-top:4px;letter-spacing
 <div aria-label="Alternate triggering events" class="tabs" role="group"><button aria-pressed="true" class="flow-tab" data-flow="0" type="button"><b>Flow A</b><small>Authorized, order missing</small></button><button aria-pressed="false" class="flow-tab" data-flow="1" type="button"><b>Flow B</b><small>Captured, order missing</small></button><button aria-pressed="false" class="flow-tab" data-flow="2" type="button"><b>Flow C</b><small>Refund succeeded, DB failed</small></button></div>
 <p class="tab-instructions">Select Flow A, B or C. Tiny numbers <strong>1–7</strong> mark only the selected route; switching tabs removes the previous numbering. The table below updates automatically.</p><div class="input-event"><strong>INPUT EVENT / STEP 0</strong><div class="input-summary"></div><div class="input-fields"></div></div>
 <div class="synced-container">
-<section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-viewport"><svg aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear." class="flow-svg" role="img" viewbox="0 0 1880 750"></svg></div><div aria-live="polite" class="status-callout"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
+<section class="graph-column"><div class="pane-heading">COMPLETE GRAPH — ALL THREE FLOWS <span>Choose a tab: only that flow’s tiny step numbers appear; other paths stay visible</span></div><div class="graph-legend"><span><i class="leg-a"></i> Flow A</span><span><i class="leg-b"></i> Flow B</span><span><i class="leg-c"></i> Flow C</span><span class="legend-hint">Amber = current movement</span></div><div class="graph-view-toolbar" role="group" aria-label="Diagram zoom and navigation">
+<span class="graph-view-label">DIAGRAM VIEW</span>
+<button type="button" data-graph-view="fit" aria-pressed="false" title="See the entire graph">Fit whole</button>
+<button type="button" data-graph-view="detail" aria-pressed="false" title="Zoom in for readable relationship labels">Read labels</button>
+<button type="button" data-graph-view="minus" aria-label="Zoom out">−</button>
+<button type="button" data-graph-view="plus" aria-label="Zoom in">+</button>
+<button type="button" data-graph-view="center" title="Center the current traversal">Current step</button>
+</div><div class="graph-viewport" tabindex="0" role="region" aria-label="Interactive graph; on narrow screens swipe left or right to explore relationships"><svg aria-label="All three relationship networks remain visible. Only the selected flow receives small numbers 1 through 7; the unselected paths remain faded and their numbers disappear." class="flow-svg" role="img" viewbox="0 0 1880 750"></svg></div><p class="graph-scroll-hint" aria-live="polite">Use <strong>Read labels</strong> for detail, then swipe to explore; or choose <strong>Fit whole</strong> for a complete overview.</p><div class="status-callout" aria-live="polite"><div class="status-stage"></div><strong class="status-title"></strong><p class="status-explainer"></p></div></section>
 <section class="table-column"><div class="pane-heading">STEP TABLE <span>Steps 0–7 update to match the selected flow</span></div><div class="table-scroll"><table class="step-table"><thead><tr><th>Step</th><th>Relationship and explanation</th></tr></thead><tbody></tbody></table></div></section>
 </div>
 <div class="player-controls"><button class="previous" type="button">◀ Previous</button><button class="play" type="button">▶ Play flow</button><button class="next" type="button">Next ▶</button><label>Time per move <select class="pace"><option value="3000">3 s</option><option selected="" value="4000">4 s</option><option value="5500">5.5 s</option><option value="8000">8 s</option></select></label><span aria-live="polite" class="counter"></span></div>
@@ -595,6 +775,7 @@ function paintSelectedFlowNumbers(svg, graph, flow, activeStep){
     else if(step===8){$('.status-stage').textContent='FINAL / DECISION AND EVIDENCE GATE';$('.status-title').textContent=f.outcome;$('.status-explainer').textContent='Gate: '+f.gate+' · If incomplete: '+f.fallback;}
     else{const j=step-1;$('.status-stage').textContent='STEP '+step+' OF 7 / GRAPH RELATIONSHIP';$('.status-title').textContent=f.path[j]+' —'+f.verbs[j]+'→ '+f.path[j+1];$('.status-explainer').textContent=f.explanations[j];}
     draw();
+    if (window.__responsiveGraphFollow) window.__responsiveGraphFollow(section,f,step,g);
   }
   function newFlow(idx){stop();flowNo=idx;step=0;const f=current();
     $$('.flow-tab').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
@@ -667,6 +848,123 @@ function paintSelectedFlowNumbers(svg, graph, flow, activeStep){
     impact.innerHTML='<strong>Value to measure:</strong> '+esc(item.metric);
   }
   for(const b of buttons) b.addEventListener('click',()=>select(b.dataset.agentFlow));
+})();
+</script>
+<dialog class="article-lightbox" aria-label="Enlarged article illustration">
+<div class="lightbox-top"><span>Diagram detail · swipe to pan</span><button type="button" class="lightbox-close">Close</button></div>
+<img alt="Enlarged illustration" /></dialog>
+<script>
+/* Responsive, self-contained image and graph viewer; does not modify graph paths or data. */
+(() => {
+  const mobile = () => window.matchMedia('(max-width: 900px)').matches;
+  const clamp=(n,low,high)=>Math.max(low,Math.min(high,n));
+  const viewers=new WeakMap();
+  const browserMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const moveScroll=(viewport,left)=>viewport.scrollTo({left:Math.max(0,left),behavior:browserMotion.matches?'instant':'smooth'});
+  const fitOrDetail=(section,mode) => {
+    const view=section.querySelector('.graph-viewport'), svg=view.querySelector('svg');
+    if(!view||!svg)return;
+    const fit=mode==='fit';
+    const baseline=Math.max(view.clientWidth, mobile()?1420:1480);
+    svg.style.minWidth='0';
+    svg.style.width=fit?'100%':`${Math.round(baseline)}px`;
+    view.dataset.mode=mode;
+    const buttons=section.querySelectorAll('.graph-view-toolbar [data-graph-view]');
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.graphView===mode)));
+    const hint=section.querySelector('.graph-scroll-hint');
+    if(hint)hint.innerHTML=fit?
+      'Whole graph in view. Choose <strong>Read labels</strong> to enlarge relationships and swipe through the diagram.':
+      'Zoomed detail. <strong>Swipe horizontally</strong> to explore all connections; use <strong>Current step</strong> to follow the highlighted relationship.';
+    if(fit)view.scrollLeft=0;
+  };
+  const follow=(section,f,step,g)=>{
+    const view=section.querySelector('.graph-viewport');
+    if(!view||view.dataset.mode==='fit')return;
+    const svg=view.querySelector('svg');
+    if(!svg||!f?.path?.length)return;
+    const ids=step===0?[f.path[0]]:step>7?[f.path[7]]:[f.path[step-1],f.path[step]];
+    const pts=ids.map(id=>g.nodes.find(n=>n.id===id)).filter(Boolean);
+    if(!pts.length)return;
+    const x=pts.reduce((acc,p)=>acc+p.x,0)/pts.length;
+    const effectiveWidth=svg.getBoundingClientRect().width;
+    const target=x*(effectiveWidth/1880)-view.clientWidth/2;
+    window.requestAnimationFrame(()=>moveScroll(view,target));
+  };
+  window.__responsiveGraphFollow=follow;
+  for(const section of document.querySelectorAll('.case')){
+    const view=section.querySelector('.graph-viewport'),svg=view?.querySelector('.flow-svg');
+    if(!view||!svg)continue;
+    const buttons=section.querySelectorAll('[data-graph-view]');
+    const initial=mobile()?'detail':'fit';
+    fitOrDetail(section,initial);
+    for(const button of buttons){
+      button.addEventListener('click',()=>{
+        const a=button.dataset.graphView;
+        if(a==='fit'||a==='detail'){
+          fitOrDetail(section,a);
+        } else if(a==='plus'||a==='minus'){
+          const present=svg.getBoundingClientRect().width;
+          const target=clamp(present*(a==='plus'?1.28:1/1.28),view.clientWidth,2800);
+          const midpoint=(view.scrollLeft+view.clientWidth/2)/Math.max(1,present);
+          svg.style.minWidth='0';svg.style.width=`${Math.round(target)}px`;
+          view.dataset.mode='custom';
+          section.querySelectorAll('[data-graph-view]').forEach(b=>b.setAttribute('aria-pressed','false'));
+          moveScroll(view,target*midpoint-view.clientWidth/2);
+          const hint=section.querySelector('.graph-scroll-hint');
+          if(hint)hint.textContent='Custom zoom enabled. Swipe or select Current step to follow the graph.';
+        }else if(a==='center'){
+          const state=section.graphExplorer?.getState?.();
+          const data=JSON.parse(section.querySelector('.case-data').textContent);
+          const f=data.flows.find(x=>x.code===state?.flow)||data.flows[0];
+          // The selected node has data-derived coordinates; locate it by the rendered SVG labels.
+          const node=section.querySelector('.flow-svg');
+          const targets=Array.from(node.querySelectorAll('g > title'));
+          const id=state?.step>0?f.path[Math.min(state.step,7)]:f.path[0];
+          const title=targets.find(el=>el.textContent.startsWith(id+' ·'));
+          const group=title?.parentElement;
+          const box=group?.querySelector('rect');
+          if(box){
+            const x=Number(box.getAttribute('x'))+Number(box.getAttribute('width'))/2;
+            moveScroll(view,x*node.getBoundingClientRect().width/1880-view.clientWidth/2);
+          }
+        }
+      });
+    }
+    // Fit-to-container updates naturally on resize; detailed mode stays zoomable/pannable.
+    if(window.ResizeObserver){
+      let lastWidth=view.clientWidth;
+      new ResizeObserver(()=>{
+        if(!view.isConnected)return;
+        const width=view.clientWidth;
+        if(Math.abs(width-lastWidth)<4)return;
+        lastWidth=width;
+        if(view.dataset.mode==='detail')fitOrDetail(section,'detail');
+      }).observe(view);
+    }
+  }
+  // Accessible, responsive static-image detail for charts and the article cover.
+  const lightbox=document.querySelector('.article-lightbox');
+  if(lightbox){
+    const preview=lightbox.querySelector('img'),close=lightbox.querySelector('.lightbox-close');
+    let previous=null;
+    const dismiss=()=>{if(lightbox.open)lightbox.close();previous?.focus?.();};
+    close.addEventListener('click',dismiss);
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox)dismiss();});
+    for(const img of document.querySelectorAll('article img')){
+      img.classList.add('image-zoom');img.tabIndex=0;
+      img.setAttribute('role','button');
+      img.setAttribute('aria-label','Enlarge image: '+(img.alt||'Article diagram'));
+      if(!img.closest('.article-cover')){img.loading='lazy';img.decoding='async';}
+      const enlarge=()=>{previous=document.activeElement;preview.src=img.src;preview.alt=img.alt||'Article diagram';
+        if(typeof lightbox.showModal==='function')lightbox.showModal();else lightbox.setAttribute('open','');close.focus();};
+      img.addEventListener('click',enlarge);
+      img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge();}});
+    }
+  }
+  const headers=['Agentic capability','Typical output','Value metric'];
+  document.querySelectorAll('.ekg-mini-table tbody tr').forEach(tr=>{
+    tr.querySelectorAll('td').forEach((td,i)=>td.setAttribute('data-label',headers[i]||''));
+  });
 })();
 </script>
 </body></html>
